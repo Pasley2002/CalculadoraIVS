@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Calculadora de Tokens - Pokemania</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<main class="page">
+  <header>
+    <h1>Calculadora de Tokens - Pokemania</h1>
+
+     <div class="controls-top">
+      <!-- Selector de modo: Delta o Objetivo -->
+       <div class="mode">
+        <label><input type="radio" name="mode" value="delta" checked> Modo: <strong>Delta</strong></label>
+        <label><input type="radio" name="mode" value="target"> Modo: <strong>Objetivo</strong></label>
+      </div>
+      
+      <!-- Mini-ayuda desplegable -->
+       <div class="mini-help">
+        <button id="helpToggle" type="button">¿Cómo usar?</button>
+        <div id="helpBox" class="help-box">
+          <p><strong>Delta:</strong> cuánto cambiar respecto al IV actual.</p>
+          <p><strong>Objetivo:</strong> valor final que querés (0–31).</p>
+        </div>
+      </div>
+      
+      <!-- Botones de presets rápidos -->
+       <div class="presets">
+        <button id="preset6" type="button">6×31</button>
+        <button id="preset5" type="button">5×31</button>
+      </div>
+    </div>
+  </header>
+  
+   <section class="container">
+     <aside class="panel-left" id="ivPanel"></aside>
+      <section class="panel-right" id="resultado">
+        <p class="placeholder">Aquí aparecerá el costo en tokens.</p>
+      </section>
+    </section>
+    
+     <footer>
+      <small>Estimación: <strong id="costPerPoint">30</strong> tokens / punto.</small>
+    </footer>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="js/funcion.js"></script>
+</body>
+</html>

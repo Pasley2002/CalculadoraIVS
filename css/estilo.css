@@ -1,0 +1,225 @@
+/* =========================
+   Variables globales de color y estilo
+   ========================= */
+:root{
+  --bg: #f3f4f6; /* Fondo general de la página */
+  --card: #fff; /* Fondo de los paneles */
+  --accent: #2f9d4a; /* Color principal/acento */
+  --muted: #666; /* Texto secundario */
+  --danger: #e55; /* Color de alerta/mensaje de error */
+  --neutral: #999; /* Color neutro para algunos elementos */
+  --step-btn-bg: #efefef; /* Fondo botones de incremento/decremento */
+}
+
+/* =========================
+   Reset básico y box-sizing
+   ========================= */
+* { box-sizing: border-box; }
+
+/* =========================
+   Estilos generales del body
+   ========================= */
+body {
+  margin: 0;
+  font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: #111;
+  padding: 18px;
+}
+
+/* =========================
+   Contenedor principal de la página
+   ========================= */
+.page { max-width: 1200px; margin: 0 auto; }
+
+/* =========================
+   Header: título y controles superiores
+   ========================= */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  flex-wrap: wrap; /* Para que en pantallas pequeñas se acomoden verticalmente */
+}
+
+h1 { margin: 0 0 6px 0; font-size: 26px; }
+
+.controls-top {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 14px;
+}
+
+.mode label { margin-right: 10px; cursor: pointer; }
+
+/* =========================
+   Mini ayuda
+   ========================= */
+.mini-help { position: relative; }
+#helpToggle {
+  border-radius: 6px;
+  padding: 6px 8px;
+  border: 1px solid #ddd;
+  background: #fff;
+  cursor: pointer;
+}
+.help-box {
+  display: none; /* Se muestra/oculta con JS */
+  position: absolute;
+  top: 34px;
+  left: 0;
+  z-index: 10;
+  width: 320px;
+  background: #fff;
+  border: 1px solid #ddd;
+  padding: 10px;
+  border-radius: 6px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  font-size: 13px;
+}
+
+/* =========================
+   Botones presets
+   ========================= */
+.presets button {
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #111;
+  color: #fff;
+  border: none;
+  font-weight: 700;
+}
+
+/* =========================
+   Contenedor principal: panel izquierdo y derecho
+   ========================= */
+.container {
+  display: flex;
+  gap: 28px;
+  align-items: flex-start;
+}
+
+/* Panel izquierdo: Inputs de IVs */
+.panel-left {
+  width: 360px;
+  background: var(--card);
+  border-radius: 8px;
+  padding: 14px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+
+/* Panel derecho: Resultados */
+.panel-right {
+  flex: 1;
+  background: var(--card);
+  border-radius: 8px;
+  padding: 18px;
+  border: 2px solid #111;
+  min-height: 420px;
+}
+
+/* =========================
+   Filas de estadísticas
+   ========================= */
+.stat-row {
+  display: grid;
+  grid-template-columns: 72px 84px 20px 1fr 64px;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.stat-row.header-row {
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.stat-label { font-weight: 700; padding-left: 6px; }
+
+/* Inputs de tipo número */
+input[type="number"] {
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid #cfcfcf;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* Botones +/- de cada stat */
+.stat-b-group {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-self: start;
+}
+
+.step {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  border: 1px solid #d0d0d0;
+  background: var(--step-btn-bg);
+  font-weight: 700;
+  cursor: pointer;
+}
+.step:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* Input de cambio/objetivo */
+.stat-b { width: 120px; padding: 6px; }
+
+/* =========================
+   Badges finales
+   ========================= */
+.final-badge {
+  display: inline-block;
+  min-width: 40px;
+  text-align: center;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  background: #fafafa;
+  font-weight: 700;
+}
+.final-pos { border-color: #3aa76a; background: #e9f6ee; color: #1f7a3f; }
+.final-neg { border-color: #e06a6a; background: #fff5f5; color: #a12b2b; }
+
+/* Botón de reset */
+.actions { display: flex; gap: 8px; margin-top: 10px; }
+#resetBtn {
+  background: #d0d0d0;
+  color: #111;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+/* =========================
+   Resultados
+   ========================= */
+.resultado { font-size: 16px; line-height: 1.5; color: #111; }
+.resultado .stat-line { margin-bottom: 8px; }
+.resultado .total { font-size: 18px; font-weight: 800; margin-bottom: 12px; }
+
+/* Mensajes de alerta/error */
+.message { margin-top: 8px; color: var(--danger); font-size: 13px; min-height: 18px; }
+
+/* =========================
+   Media queries para pantallas pequeñas
+   ========================= */
+@media (max-width: 900px) {
+  .container { flex-direction: column; }
+  .panel-left, .panel-right { width: 100%; }
+}
+
+/* =========================
+   Quitar flechitas nativas de inputs tipo number
+   ========================= */
+input[type=number]::-webkit-outer-spin-button,
+input[type=number]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
