@@ -25,6 +25,18 @@ body {
   background: var(--bg);
   color: #111;
   padding: 18px;
+
+  /* Fondo con gradiente animado */
+  background: linear-gradient(135deg, #d4145a, #fbb03b, #662d8c, #ed1e79);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+}
+
+/* Animación del gradiente */
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
 /* =========================
@@ -70,7 +82,7 @@ h1 { margin: 0 0 6px 0; font-size: 26px; }
   display: none; /* Se muestra/oculta con JS */
   position: absolute;
   top: 34px;
-  left: 0;
+  left: -148px;
   z-index: 10;
   width: 320px;
   background: #fff;
@@ -119,6 +131,31 @@ h1 { margin: 0 0 6px 0; font-size: 26px; }
   padding: 18px;
   border: 2px solid #111;
   min-height: 420px;
+
+  display: flex;
+  justify-content: center;   /* Centra verticalmente */
+  align-items: center;       /* Centra horizontalmente */
+}
+
+.resultado-content {
+  text-align: left;
+  max-width: 90%;
+  font-size: 1.2rem;   /* tamaño base más grande */
+  line-height: 1.6;    /* espacio entre líneas para que respire */
+}
+
+.resultado-content .total {
+  font-size: 1.4rem;   /* el total bien destacado */
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.resultado-content .stat-line {
+  font-size: 1.1rem;   /* un poquito más grande que antes */
+}
+
+.resultado-content strong {
+  font-size: 1.2rem;   /* resaltar los IV finales */
 }
 
 /* =========================
@@ -170,7 +207,7 @@ input[type="number"] {
 .step:disabled { opacity: 0.45; cursor: not-allowed; }
 
 /* Input de cambio/objetivo */
-.stat-b { width: 120px; padding: 6px; }
+.stat-b { width: 97px; padding: 6px; }
 
 /* =========================
    Badges finales
@@ -223,3 +260,11 @@ input[type=number]::-webkit-inner-spin-button {
   -webkit-appearance: none;
   margin: 0;
 }
+
+/* Colores para los stats en la columna izquierda */
+.stat-row:nth-of-type(2) .stat-label { color: #2ecc71; font-weight: bold; }
+.stat-row:nth-of-type(3) .stat-label { color: #e74c3c; font-weight: bold; }
+.stat-row:nth-of-type(4) .stat-label { color: #f39c12; font-weight: bold; }
+.stat-row:nth-of-type(5) .stat-label { color: #f82eff; font-weight: bold; }
+.stat-row:nth-of-type(6) .stat-label { color: #f1c40f; font-weight: bold; }
+.stat-row:nth-of-type(7) .stat-label { color: #3498db; font-weight: bold; }

@@ -165,7 +165,7 @@ function liveCalculate(){
     html+=`<div class="stat-line">${statNames[s]}: ${ini} → ${finalV} (Δ ${diff}) — Costo: ${costo} tokens</div>`;
   });
   html+=`<div style="margin-top:12px;"><strong>IVs Finales:</strong> [${finales.join("/")}]</div>`;
-  resultadoEl.innerHTML = html;
+  resultadoEl.innerHTML = `<div class="resultado-content">${html}</div>`;
 
   if(clampMessages.length) setMessage("Se ajustaron valores fuera de rango: "+clampMessages.join("; "));
   else clearMessage();
